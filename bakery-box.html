@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery Box · Experimental Piece · Mukesh Rani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4EFE6; --paper-2: #FBF8F2; --ink: #1F1B16; --ink-soft: #5E564C;
+  --accent: #E0533D; --accent-2: #2F5DA8; --line: rgba(31,27,22,.05);
+  --tape: rgba(236,222,190,.78);
+  --shadow: 0 1px 2px rgba(31,27,22,.06), 0 10px 24px -12px rgba(31,27,22,.28);
+}
+html[data-theme="dark"] {
+  --paper: #22201D; --paper-2: #2B2925; --ink: #EFE9DF; --ink-soft: #ABA293;
+  --accent: #F0735E; --accent-2: #8FB0E8; --line: rgba(239,233,223,.05);
+  --tape: rgba(150,140,115,.55);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 26px -12px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 240px 240px, 28px 28px, 28px 28px;
+  line-height: 1.6; min-height: 100vh; overflow-x: hidden; transition: background-color .3s, color .3s;
+}
+a { color: inherit; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.hand { font-family: "Caveat", cursive; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px clamp(18px,4vw,40px); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(6px); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-name { font-family: "Instrument Serif", serif; font-style: italic; font-size: 21px; text-decoration: none; }
+.theme-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--ink-soft); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.theme-btn svg { width: 15px; height: 15px; }
+.back { font-size: 15px; text-decoration: none; }
+.back:hover { color: var(--accent); }
+
+/* layout */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px,4vw,40px); }
+.hero { text-align: center; padding: clamp(36px,7vw,72px) 0 30px; }
+.meta { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.meta i { font-style: normal; color: var(--accent); margin: 0 10px; }
+.status { display: inline-block; margin-top: 18px; font-size: 26px; color: var(--accent-2); transform: rotate(-2deg); }
+h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(40px,6.4vw,72px); line-height: 1.05; letter-spacing: -.01em; max-width: 900px; margin: 14px auto 0; }
+h1 em { color: var(--accent); }
+.lede { max-width: 620px; margin: 22px auto 0; font-size: 18px; color: var(--ink-soft); }
+
+section { padding: 44px 0 10px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 26px; }
+.head h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(30px,4.2vw,44px); }
+.head h2 em { color: var(--accent); }
+.head span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+p.body { font-size: 17px; color: var(--ink-soft); max-width: 760px; margin-bottom: 14px; }
+p.body strong { color: var(--ink); font-weight: 600; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.card { background: var(--paper-2); box-shadow: var(--shadow); padding: 22px 22px 20px; position: relative; }
+.card h3 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 24px; line-height: 1.15; margin-bottom: 8px; }
+.card p, .card li { font-size: 15.5px; color: var(--ink-soft); }
+.card ul { padding-left: 18px; }
+.card .n { position: absolute; right: 16px; top: 10px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 34px; color: var(--accent); opacity: .85; }
+
+/* layout sketch */
+.sketch { background: var(--paper-2); box-shadow: var(--shadow); padding: 24px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 16px; align-items: center; }
+.sketch .tabs { display: flex; flex-direction: column; gap: 10px; }
+.sketch .tab { border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; text-align: center; }
+.sketch .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sketch .box { aspect-ratio: 3 / 2; border: 2px dashed var(--ink-soft); border-radius: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+.sketch .slot { border: 1.5px solid var(--ink-soft); border-radius: 10px; display: grid; place-items: center; font-size: 12px; color: var(--ink-soft); text-align: center; padding: 4px; }
+.sketch .label { grid-column: 1 / -1; text-align: center; font-size: 22px; color: var(--accent-2); }
+
+/* table */
+.table-wrap { overflow-x: auto; background: var(--paper-2); box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); vertical-align: top; }
+th { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td small { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+
+/* samples */
+.samples { display: grid; gap: 56px; }
+.sample { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; align-items: center; }
+.sample:nth-child(even) { grid-template-columns: 1fr 1.5fr; }
+.sample:nth-child(even) .print { order: 2; }
+.print { position: relative; background: var(--paper-2); padding: 10px; box-shadow: var(--shadow); transform: rotate(var(--tilt, 0deg)); transition: transform .3s; display: block; }
+.print:hover { transform: rotate(0) translateY(-4px); }
+.print::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; transform: translateX(-50%) rotate(var(--tape-r, -3deg)); background: var(--tape); box-shadow: 0 1px 2px rgba(0,0,0,.08); z-index: 2; }
+.print img { width: 100%; display: block; aspect-ratio: 1200 / 983; object-fit: cover; object-position: top; }
+.sample .letter { font-family: "Instrument Serif", serif; font-style: italic; font-size: 56px; color: var(--accent); line-height: 1; }
+.sample h3 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 32px; line-height: 1.1; margin: 6px 0 10px; }
+.sample p { font-size: 16px; color: var(--ink-soft); margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip { font-size: 12px; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 999px; padding: 4px 10px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(0,0,0,.15); }
+.full { font-size: 14px; color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* log */
+.log { list-style: none; border-left: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); padding-left: 22px; }
+.log li { position: relative; margin-bottom: 18px; font-size: 16px; color: var(--ink-soft); }
+.log li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.log li b { color: var(--ink); font-weight: 600; }
+.log .when { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent-2); display: block; }
+
+.next { list-style: none; display: grid; gap: 10px; }
+.next li { background: var(--paper-2); box-shadow: var(--shadow); padding: 14px 18px; font-size: 16px; display: flex; gap: 12px; align-items: baseline; }
+.next li .box { width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 3px; flex: none; transform: translateY(2px); }
+
+footer { margin-top: 60px; padding: 40px 20px 54px; text-align: center; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+footer a.btn { display: inline-block; font: 500 15px "Inter Tight", sans-serif; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--ink); }
+footer a.btn:hover { background: var(--ink); color: var(--paper); }
+footer small { display: block; margin-top: 16px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .sample, .sample:nth-child(even) { grid-template-columns: 1fr; }
+  .sample:nth-child(even) .print { order: 0; }
+  .sketch { grid-template-columns: 1fr; }
+  .sketch .tabs { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .print { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="brand">
+    <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="brand-name" href="index.html">mukesh · rani</a>
+  </div>
+  <a class="back" href="index.html#work">← all work</a>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="meta mono">Session 14.1<i>•</i>Experimental piece<i>•</i>ART 3041</p>
+    <h1>Scribble &amp; Crumb: a <em>build-your-own</em> bakery box</h1>
+    <p class="lede">An interactive bakery website where you fill a box, pick flavors, and draw on every bake in icing. Then you name the box, save it, and order it.</p>
+    <span class="status hand">work in progress, round 1 ✿</span>
+  </header>
+
+  <section>
+    <div class="head"><h2>the <em>brief</em></h2><span class="mono">week 14 · two weeks left</span></div>
+    <p class="body">For the last two weeks the class is open for experimentation. The brief: make something that excites you, that you couldn't do without AI, and that builds on the skills from this semester, without repeating an earlier project.</p>
+    <p class="body">One of the professor's example ideas, a restaurant where you build your own sandwich interactively, actually came from my idea. So I'm taking it further: a <strong>bakery where you design your own box</strong>, down to what's written on each cookie.</p>
+  </section>
+
+  <section>
+    <div class="head"><h2>the <em>concept</em></h2><span class="mono">how the page works</span></div>
+    <p class="body">The box sits in the middle of the page. The bakes sit on tabs around it. Tap a bake to drop it in, then tap it again to zoom in and decorate it.</p>
+    <div class="sketch" role="img" aria-label="Layout sketch: bake tabs on the left and right, the box in the center">
+      <div class="tabs"><span class="tab">cake slice</span><span class="tab on">cookie</span><span class="tab">cinnamon bun</span></div>
+      <div class="box">
+        <span class="slot">cake slice</span><span class="slot">cookie ♡</span><span class="slot">bun</span>
+        <span class="slot">donut</span><span class="slot">cupcake</span><span class="slot">+ add</span>
+      </div>
+      <div class="tabs"><span class="tab">donut</span><span class="tab">cupcake</span><span class="tab">packaging</span></div>
+      <p class="label hand">box in the middle, bakes all around</p>
+    </div>
+
+    <div class="cols" style="margin-top:28px">
+      <div class="card"><span class="n">1</span><h3>Fill the box</h3><p>Pick a box of 4, 6 or 9 and drop bakes into the slots.</p></div>
+      <div class="card"><span class="n">2</span><h3>Decorate each bake</h3><p>Choose flavors, then scribble, write or pipe in icing. Cake slices can be decorated on top and on the sides.</p></div>
+      <div class="card"><span class="n">3</span><h3>Name, save, order</h3><p>Give the box a name and description, save it to My Boxes, and order it for pickup.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>the <em>bakes</em></h2><span class="mono">options so far</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bake</th><th>Flavor</th><th>Draw / write on</th><th>Extras</th></tr></thead>
+        <tbody>
+          <tr><td>Cake slice</td><td>Chocolate, vanilla</td><td>Top and sides</td><td>Lace bands, piping borders (shell, rope, beads, ruffle, rosettes), fruit, sprinkles, candle</td></tr>
+          <tr><td>Cookie</td><td>Choice of dough</td><td>Whole face, in icing</td><td>Sprinkles, chips</td></tr>
+          <tr><td>Cinnamon bun</td><td>Dough + filling</td><td>Glaze drizzle on top</td><td>Nuts, cream cheese</td></tr>
+          <tr><td>Donut <small>proposed</small></td><td>Dough + glaze color</td><td>Glaze</td><td>Sprinkles, crumble</td></tr>
+          <tr><td>Cupcake <small>proposed</small></td><td>Cake + frosting</td><td>Frosting top or topper</td><td>Topper, sprinkles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>where <em>AI</em> comes in</h2><span class="mono">what I couldn't do alone</span></div>
+    <div class="cols">
+      <div class="card"><h3>Writing for every box</h3><p>Each saved box gets a name suggestion and a menu-style description written from what's inside it.</p></div>
+      <div class="card"><h3>Cleaning up scribbles</h3><p>Rough strokes get turned into neat piped icing, so even a messy drawing looks edible.</p></div>
+      <div class="card"><h3>Making the visuals</h3><p>The page designs, and later a matching set of bake images, are made in conversation with AI.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>three <em>directions</em></h2><span class="mono">front page samples</span></div>
+    <p class="body">The goal is for it to feel playful but still look professional. I used a polished cookie-shop demo site (Hazel &amp; Rye) as a reference for texture and mood, then pushed out from there into three different looks.</p>
+    <div class="samples" style="margin-top:30px">
+
+      <div class="sample">
+        <a class="print" href="bakery-sample-a-full.jpg" style="--tilt:-1.2deg;--tape-r:-4deg"><img src="bakery-sample-a.jpg" alt="Direction A: warm cream bakery front page with a kraft box in the center and bake tabs on both sides" loading="lazy"></a>
+        <div>
+          <span class="letter">A</span>
+          <h3>Warm cream</h3>
+          <p>Closest to the reference. Cream paper, a soft serif headline, forest-green pill buttons and a kraft box with a stamped label. Calm and trustworthy.</p>
+          <div class="chips"><span class="chip"><span class="sw" style="background:#FAF6F0"></span>cream</span><span class="chip"><span class="sw" style="background:#1E3A2F"></span>forest</span><span class="chip"><span class="sw" style="background:#D7BE97"></span>kraft</span><span class="chip">Fraunces + DM Sans</span></div>
+          <a class="full" href="bakery-sample-a-full.jpg">see the full page →</a>
+        </div>
+      </div>
+
+      <div class="sample">
+        <a class="print" href="bakery-sample-b-full.jpg" style="--tilt:1.2deg;--tape-r:3deg"><img src="bakery-sample-b.jpg" alt="Direction B: dark chocolate patisserie front page with a pink box inside a circle and bake buttons around it" loading="lazy"></a>
+        <div>
+          <span class="letter">B</span>
+          <h3>Noir patisserie</h3>
+          <p>Dark chocolate, blush pink and gold, with a big Bodoni headline: "Your box. Your hand." The bakes orbit the box in a circle, the most literal take on my layout. Feels like a luxury atelier.</p>
+          <div class="chips"><span class="chip"><span class="sw" style="background:#22160F"></span>chocolate</span><span class="chip"><span class="sw" style="background:#E9B7BE"></span>blush</span><span class="chip"><span class="sw" style="background:#C9A46A"></span>gold</span><span class="chip">Bodoni Moda + Manrope</span></div>
+          <a class="full" href="bakery-sample-b-full.jpg">see the full page →</a>
+        </div>
+      </div>
+
+      <div class="sample">
+        <a class="print" href="bakery-sample-c-full.jpg" style="--tilt:-.8deg;--tape-r:-2deg"><img src="bakery-sample-c.jpg" alt="Direction C: bright sketchbook front page with sticker-style bake cards around a tilted mint box" loading="lazy"></a>
+        <div>
+          <span class="letter">C</span>
+          <h3>Sketchbook</h3>
+          <p>Butter yellow, pink and green, thick outlines and sticker-like bake cards on dotted paper. "Build a box. Draw on it." leans fully into the scribbling idea, but everything still sits on a tidy grid.</p>
+          <div class="chips"><span class="chip"><span class="sw" style="background:#FFF4D6"></span>butter</span><span class="chip"><span class="sw" style="background:#F2789F"></span>pink</span><span class="chip"><span class="sw" style="background:#9ED8C3"></span>mint</span><span class="chip">Bricolage Grotesque</span></div>
+          <a class="full" href="bakery-sample-c-full.jpg">see the full page →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>process <em>log</em></h2><span class="mono">so far</span></div>
+    <ul class="log">
+      <li><span class="when">Nov 30 · idea</span><b>Picked the bakery box idea</b> and explored it with AI: the user flow, how to show every flavor and topping combination, and what to fit into two weeks.</li>
+      <li><span class="when">Nov 30 · layout</span><b>Settled the core layout:</b> box in the center, bake tabs around it, zoom in to decorate. Starting bakes are cake slice, cookie and cinnamon bun.</li>
+      <li><span class="when">Nov 30 · details</span><b>Cake slices</b> come in chocolate or vanilla and can be decorated on the top and sides with lace and piping. <b>Cookies:</b> no gold leaf.</li>
+      <li><span class="when">Nov 30 · look</span><b>Made three front page directions</b> (A, B, C above), using a cookie-shop demo as a reference for texture and mood.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>up <em>next</em></h2><span class="mono">to decide + build</span></div>
+    <ul class="next">
+      <li><span class="box"></span>Pick a direction, or mix them (for example B's circle layout with C's scribble details)</li>
+      <li><span class="box"></span>Confirm the last two bakes (donut and cupcake?)</li>
+      <li><span class="box"></span>Design the zoomed-in decorating view, starting with the cake slice's top and side views</li>
+      <li><span class="box"></span>Build the working prototype: fill the box, draw on bakes, save and order</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <a class="btn" href="index.html#work">← back to all work</a>
+  <small class="mono">Mukesh Rani · ART 3041 · Fall 2026</small>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  try { if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark'); } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
