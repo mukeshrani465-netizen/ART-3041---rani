@@ -117,6 +117,8 @@ td small { color: var(--accent); font-family: "JetBrains Mono", monospace; font-
 .next li .box { width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 3px; flex: none; transform: translateY(2px); }
 
 footer { margin-top: 60px; padding: 40px 20px 54px; text-align: center; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+.tryit { display:inline-block; font:500 16px "Inter Tight",sans-serif; text-decoration:none; padding:13px 26px; border-radius:999px; background:var(--accent); color:#fff; transition:transform .2s; }
+.tryit:hover { transform:translateY(-2px) rotate(-1deg); }
 footer a.btn { display: inline-block; font: 500 15px "Inter Tight", sans-serif; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--ink); }
 footer a.btn:hover { background: var(--ink); color: var(--paper); }
 footer small { display: block; margin-top: 16px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
@@ -147,7 +149,8 @@ footer small { display: block; margin-top: 16px; font-size: 12px; letter-spacing
     <p class="meta mono">Session 14.1<i>•</i>Experimental piece<i>•</i>ART 3041</p>
     <h1>Scribble &amp; Crumb: a <em>build-your-own</em> bakery box</h1>
     <p class="lede">An interactive bakery website where you fill a box, pick flavors, and draw on every bake in icing. Then you name the box, save it, and order it.</p>
-    <span class="status hand">work in progress, round 1 ✿</span>
+    <span class="status hand">work in progress, round 3 ✿</span>
+    <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="tryit" href="bakery-builder.html">try the live prototype →</a></div>
   </header>
 
   <section>
@@ -243,22 +246,39 @@ footer small { display: block; margin-top: 16px; font-size: 12px; letter-spacing
   </section>
 
   <section>
+    <div class="head"><h2>the <em>prototype</em></h2><span class="mono">working build · 3D</span></div>
+    <div class="sample">
+      <a class="print" href="bakery-builder.html" style="--tilt:-1deg;--tape-r:-3deg"><img src="bakery-builder-thumb.jpg" alt="The working bakery box builder: a kraft box holding a 3D cake slice, croissant, cupcake and cinnamon bun" loading="lazy" style="aspect-ratio:1200/742"></a>
+      <div>
+        <span class="letter">3D</span>
+        <h3>Build it, spin it, top it</h3>
+        <p>The direction A look became a working site. Every bake is a real 3D model: drag to spin it, tap the top to place toppings, and pipe icing anywhere, sides included.</p>
+        <p>Toppings follow real bakery rules: one topping type per bake, up to 3 pieces. A box of 4 is $14.99, and each extra bake adds $3.50.</p>
+        <a class="full" href="bakery-builder.html">open the prototype →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="head"><h2>process <em>log</em></h2><span class="mono">so far</span></div>
     <ul class="log">
       <li><span class="when">Nov 30 · idea</span><b>Picked the bakery box idea</b> and explored it with AI: the user flow, how to show every flavor and topping combination, and what to fit into two weeks.</li>
       <li><span class="when">Nov 30 · layout</span><b>Settled the core layout:</b> box in the center, bake tabs around it, zoom in to decorate. Starting bakes are cake slice, cookie and cinnamon bun.</li>
       <li><span class="when">Nov 30 · details</span><b>Cake slices</b> come in chocolate or vanilla and can be decorated on the top and sides with lace and piping. <b>Cookies:</b> no gold leaf.</li>
       <li><span class="when">Nov 30 · look</span><b>Made three front page directions</b> (A, B, C above), using a cookie-shop demo as a reference for texture and mood.</li>
+      <li><span class="when">Dec 2 · v1</span><b>Built the first working site</b> in direction A: fill a box, pick flavors, draw in icing, save, share and order.</li>
+      <li><span class="when">Dec 2 · v2</span><b>Swapped the donut for a croissant</b> with Dubai chocolate, strawberry or chocolate filling, made decorating more like a game, and set pricing: <b>$14.99 for 4 bakes, +$3.50 each extra</b>.</li>
+      <li><span class="when">Dec 2 · v3</span><b>Rebuilt every bake in real 3D</b> so people can turn it and look from any side. Toppings became realistic: <b>one type per bake, max 3</b>. The cupcake liner stays plain.</li>
     </ul>
   </section>
 
   <section>
     <div class="head"><h2>up <em>next</em></h2><span class="mono">to decide + build</span></div>
     <ul class="next">
-      <li><span class="box"></span>Pick a direction, or mix them (for example B's circle layout with C's scribble details)</li>
-      <li><span class="box"></span>Confirm the last two bakes (donut and cupcake?)</li>
-      <li><span class="box"></span>Design the zoomed-in decorating view, starting with the cake slice's top and side views</li>
-      <li><span class="box"></span>Build the working prototype: fill the box, draw on bakes, save and order</li>
+      <li><span class="box"></span>Make the cookie look more like a real cookie</li>
+      <li><span class="box"></span>Give each bake its own topping menu (raspberries and smaller toppings on the cake slice, more choices for the bun and cupcake)</li>
+      <li><span class="box"></span>Wrap the cake lace all the way around and add text sizes plus a few emoji</li>
+      <li><span class="box"></span>Croissant: filling only, no toppings or icing</li>
     </ul>
   </section>
 </main>
